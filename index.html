@@ -2058,7 +2058,7 @@
                     <div class="gc-bar-track" style="height:16px">
                       <div class="gc-bar-fill" id="sl-env-bar" style="width:2.5%;background:#0f766e"></div>
                     </div>
-                    <span class="gc-bar-val" id="sl-env-chip">0.39%*</span>
+                    <span class="gc-bar-val" id="sl-env-chip">255&times;</span>
                   </div>
                   <div style="font-size:11.5px;color:var(--body)" id="sl-env-sub">213k history re-tokenization (562 &rarr; 2.2 ms); &minus;84.0% paired env latency (862.9 &rarr; 138.4 s, 6.23&times;)</div>
                 </div>
@@ -3247,7 +3247,7 @@
       const eBar = document.getElementById('sl-env-bar');
       eBar.style.width = ev ? '2.5%' : '100%';
       eBar.style.background = ev ? '#0f766e' : '#64748b';
-      document.getElementById('sl-env-chip').textContent = ev ? '0.39%*' : '100%';
+      document.getElementById('sl-env-chip').textContent = ev ? '255×' : '1.00×';
 
       const bn = document.getElementById('slime-banner');
       bn.className = ev ? 'callout callout-green' : 'callout';
