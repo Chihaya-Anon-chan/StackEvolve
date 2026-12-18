@@ -3,39 +3,36 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>StackEvolve: Autonomous Optimization of AI Systems with Coding Agents</title>
-  <meta name="description" content="StackEvolve is a target-agnostic, verification-first framework for autonomous optimization of live distributed RL and serving stacks across 471 audited proposals on 8-GPU clusters." />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="StackEvolve: Autonomous Optimization of AI Systems with Coding Agents" />
-  <meta property="og:description" content="Verification-first optimization across three AI systems. Explore paired results, case studies, and the proposal audit." />
+  <title>StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems?</title>
+  <meta name="description" content="StackEvolve is an autonomous multi-agent framework for continuous full-stack LLM system evolution via grounded compounding over a frozen verification substrate, outperforming contemporary RL and serving systems across verl, SGLang, vLLM, and Slime." />
   <link rel="icon" href="assets/longcat.svg" type="image/svg+xml" />
   <style>
     :root {
-      --background: #f6f9fb;
-      --surface: rgba(255, 255, 255, 0.94);
+      --background: #f8fafc;
+      --surface: rgba(255, 255, 255, 0.96);
       --surface-solid: #ffffff;
-      --surface-alt: #eef3f7;
+      --surface-alt: #f1f5f9;
       --foreground: #0f172a;
       --body: #334155;
       --muted: #64748b;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.17);
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
       --accent: #0f766e;
       --accent-dark: #0b5c56;
-      --accent-soft: #e6f5f3;
-      --teal: #0f766e;
-      --teal-soft: #e6f5f3;
-      --blue: #2f5d8a;
-      --blue-soft: #edf4fa;
-      --amber: #b46528;
-      --amber-soft: #fef7ed;
-      --red: #b53a3a;
-      --red-soft: #fdf2f2;
+      --accent-soft: #ecfdf5;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --blue: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --shadow-sm: 0 2px 12px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 18px 42px -14px rgba(15, 23, 42, 0.11), 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-hover: 0 16px 36px -12px rgba(15, 118, 110, 0.16), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 20px 44px -18px rgba(15, 23, 42, 0.13), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 18px 38px -14px rgba(15, 118, 110, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05);
     }
 
     * { box-sizing: border-box; }
@@ -236,24 +233,67 @@
     /* Editorial Scale Ledger */
     .ledger {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
-      background: rgba(255, 255, 255, 0.88);
+      gap: 0;
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-left: 3.5px solid var(--accent);
+      border-top: 3px solid var(--accent);
       border-radius: 16px;
-      padding: 22px 26px; margin: 18px 0 60px;
+      padding: 20px 6px; margin: 14px 0 30px;
       box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 860px) { .ledger { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
-    @media (max-width: 480px) { .ledger { grid-template-columns: 1fr; padding-left: 18px; } }
-    .ledger-item dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-    .ledger-item dd {
-      margin: 4px 0 0; font-family: var(--mono);
-      font-size: clamp(1.95rem, 3.4vw, 2.9rem); font-weight: 650;
-      letter-spacing: -0.05em; line-height: 1.05; color: var(--accent);
+    .ledger-item { padding: 4px 22px; border-right: 1px solid var(--border); }
+    .ledger-item:last-child { border-right: none; }
+    @media (max-width: 900px) {
+      .ledger { grid-template-columns: repeat(2, 1fr); padding: 14px; gap: 18px; }
+      .ledger-item { padding: 4px 8px; border-right: none; }
     }
-    .ledger-item .sub { font-size: 12px; color: var(--muted); margin-top: 7px; line-height: 1.42; }
+    @media (max-width: 520px) { .ledger { grid-template-columns: 1fr; } }
+    .ledger-item dt { font-size: 12px; color: var(--muted); font-weight: 650; letter-spacing: 0.01em; }
+    .ledger-item dd {
+      margin: 5px 0 0; font-family: var(--mono); font-variant-numeric: tabular-nums;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 700;
+      letter-spacing: -0.05em; line-height: 1.04; color: var(--accent);
+    }
+    .ledger-item .sub { font-size: 12px; color: var(--muted); margin-top: 7px; line-height: 1.44; }
+
+    /* Hero Overview Plate */
+    .hero-showcase {
+      margin: 0 0 56px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.10);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow .2s ease, border-color .2s ease;
+    }
+    .hero-showcase:hover { border-color: rgba(15, 118, 110, 0.30); box-shadow: var(--shadow-hover); }
+    .hero-showcase-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding: 12px 22px; background: #f8fafc; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 11px; font-weight: 650; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .hero-showcase .fig-zoom-btn { padding: 18px 22px; }
+
+    /* Obstacle Cards */
+    .obstacle-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-top: 3px solid var(--blue); border-radius: 15px;
+      padding: 20px 22px; box-shadow: var(--shadow-sm);
+    }
+    .obstacle-card.obs-amber { border-top-color: var(--amber); }
+    .obstacle-card h3 { margin: 8px 0 8px; font-size: 16px; font-weight: 670; letter-spacing: -0.02em; }
+    .obstacle-card p { margin: 0; font-size: 13.8px; color: var(--body); line-height: 1.58; }
+
+    /* 2x2 Stack Cards */
+    .grid-stacks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 780px) { .grid-stacks { grid-template-columns: 1fr; } }
+    .stack-card-top-green { border-top: 3px solid #1d4ed8; }
+    .stack-card-top-teal  { border-top: 3px solid #0f766e; }
+    .stack-card-top-blue  { border-top: 3px solid #2563eb; }
+    .stack-card-top-slate { border-top: 3px solid #0d9488; }
+    td.num, th.num { font-variant-numeric: tabular-nums; }
 
     /* Cards, Grids & Controls */
     .card {
@@ -848,10 +888,10 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#problem">Problem</a>
         <a href="#architecture">Architecture</a>
-        <a href="#stacks">Three Stacks</a>
+        <a href="#stacks">Four Stacks</a>
         <a href="#discoveries">Discoveries</a>
         <a href="#audit">471-Proposal Audit</a>
-        <a href="#convergence">Convergence</a>
+        <a href="#convergence">Learning Quality</a>
         <a href="#economics">Payback</a>
         <a href="#bibtex">BibTeX</a>
       </nav>
@@ -864,8 +904,8 @@
       <div>
         <div class="section-eyebrow">Meituan LongCat &middot; ZJU &middot; AI2</div>
         <h1 class="hero-title">StackEvolve</h1>
-        <p class="hero-sub">Autonomous Optimization of AI Systems with Coding Agents</p>
-        <p class="hero-tagline">A frozen verification harness screens coding-agent proposals across three live AI systems. On 262k coding-agent RL, the evolved stack delivered a <strong>2.32&times; whole-step speedup</strong> in balanced same-window AB/BA runs.</p>
+        <p class="hero-sub">How Much Faster Can AI Make State-of-the-Art LLM Systems?</p>
+        <p class="hero-tagline">Continuous full-stack evolution via grounded compounding over a frozen verification substrate.</p>
         <div class="authors">
           <strong>Haoyu Zheng</strong><sup>1,2,&dagger;</sup>,
           <strong>Zhengyu Chen</strong><sup>1,*</sup>,
@@ -883,30 +923,31 @@
           </div>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#discoveries">Case Studies</a>
-          <a class="btn" href="#architecture">Two-Plane Architecture</a>
-          <a class="btn" href="#audit">Audit Explorer</a>
-          <a class="btn" href="#bibtex">Cite This Work</a>
+          <a class="btn btn-primary" href="assets/StackEvolve_v2.pdf" target="_blank" rel="noopener">Read Paper (PDF)</a>
+          <a class="btn" href="#stacks">4-Stack Results</a>
+          <a class="btn" href="#discoveries">Golden Cases</a>
+          <a class="btn" href="#audit">471-Proposal Audit</a>
+          <a class="btn" href="#bibtex">BibTeX</a>
         </div>
       </div>
 
       <aside class="tldr-card" aria-label="Paper TL;DR">
         <div class="tldr-header">
-          <span><span class="pulse-dot"></span>TL;DR &mdash; Verification-First Systems Evolution</span>
-          <span>8-GPU &middot; 262k</span>
+          <span><span class="pulse-dot"></span>TL;DR &mdash; Grounded Compounding</span>
+          <span>8-GPU &middot; 4 Stacks</span>
         </div>
         <ul class="tldr-list">
           <li>
-            <span class="tldr-kicker">Challenge</span>
-            Optimizing live distributed AI stacks end to end fails under naive generate-and-benchmark loops: external container pools drift by over <strong>200%</strong>, single-run speedups flip sign on order reversal, and fast patches silently break gradient parity or colocated wake-up memory.
+            <span class="tldr-kicker">Question</span>
+            While coding agents can now accelerate isolated GPU kernels under deterministic oracles, <strong>how much faster can autonomous agents make full, state-of-the-art LLM training and serving systems</strong> where cross-layer bottlenecks shift continuously on live clusters?
           </li>
           <li>
-            <span class="tldr-kicker">Framework</span>
-            <strong>StackEvolve</strong> pairs an asynchronous multi-agent exploration plane (file-scoped claim leases, subsystem maps, bounded microprobes, and profile-guided steering) with a frozen 4-gate verification core (AST checks, same-node AB/BA + EB-<em>t</em> gating, evidence-only review, and whole-step rollback)&mdash;returning sealed verdicts solely as read-only context to compound search.
+            <span class="tldr-kicker">Method</span>
+            <strong>StackEvolve</strong> pairs <em>grounded compounding</em> (synthesizing improvements from prior techniques, live profiling, hardware microprobes, and failure-aware empirical history) with a small <em>frozen four-gate verification core</em> so later workers distinguish a failed experiment from a failed idea and a local gain from a transferable mechanism.
           </li>
           <li>
-            <span class="tldr-kicker">Proof</span>
-            Deployed unchanged across <strong>verl</strong>, <strong>vLLM</strong>, and <strong>Slime</strong>, achieving <strong>2.32&times;</strong> balanced same-window paired whole-step speedup (<strong>2.18&times;</strong> token-normalized; <strong>2.47&times;</strong> non-env; <strong>3.81&times;</strong> non-env / <strong>3.09&times;</strong> step campaign snapshot) on 262k <code>verl</code> RL, <strong>1.40&times;</strong> paired whole-step on <code>Slime</code>, and <strong>6/6</strong> same-topology wins on <code>vLLM</code>, while preserving long-horizon RL accuracy (35B coding &amp; 200-step 9B math at <strong>1.65&times;</strong>).
+            <span class="tldr-kicker">Results</span>
+            Across <code>verl</code>, <code>SGLang</code>, <code>vLLM</code>, and <code>Slime</code> on <code>Qwen3.5-35B-A3B</code>: <strong>2.32&times;</strong> paired live 262k RL speedup (more than halving 60-step SWE-Pro training time at comparable accuracy), up to <strong>1.64&times;</strong> over default upstream <code>verl</code> at matched BF16 (<strong>1.53&times;</strong> full recipes, ahead of <code>Slime</code> and <code>Miles</code>), <strong>1.65&times;</strong> unchanged transfer on dense 9B math RL, and <strong>+15.6%</strong> multi-turn SWE-Pro serving throughput ported onto upstream <code>SGLang 0.5.23+</code>.
           </li>
         </ul>
       </aside>
@@ -915,34 +956,66 @@
     <!-- Editorial Scale Ledger -->
     <dl class="ledger" aria-label="Headline verified results">
       <div class="ledger-item">
-        <dt>verl Paired Whole-Step</dt>
-        <dd>2.32&times;</dd>
-        <div class="sub">2.47&times; non-env &amp; 5.06&times; actor in balanced same-window pairing; 3.81&times; non-env (3.09&times; step) full-campaign snapshot</div>
+        <dt>RL vs. Upstream verl (BF16)</dt>
+        <dd style="color:var(--blue)">1.64&times;</dd>
+        <div class="sub">276.3 vs. 168.6 tok/GPU/s pure BF16 (1.33&times; at 2 updates, ahead of Slime &amp; Miles); 305.6 tok/GPU/s (1.53&times; vs. native MTP)</div>
       </div>
       <div class="ledger-item">
-        <dt>Slime Paired Whole-Step</dt>
-        <dd>1.40&times;</dd>
-        <div class="sub">Merge-6 paired (1.53&times; non-env, 1.71&times; actor); 10 merges total (6.58&times; actor replay, 255&times; suffix BPE)</div>
+        <dt>Live 262k RL &amp; 60-Step Training</dt>
+        <dd style="color:var(--accent)">2.32&times;</dd>
+        <div class="sub">Paired whole-step (5.06&times; actor, 3.09&times; snapshot); 60-step SWE-Pro 31.87 &rarr; 14.61 h (43.49% vs. 43.08%)</div>
       </div>
       <div class="ledger-item">
-        <dt>Proposals Audited</dt>
-        <dd>471</dd>
-        <div class="sub">Audited cohort across verl (297), vLLM (142), Slime (32) &mdash; 65 Gate-1, 105 timing FP &amp; 37 invalid wins blocked</div>
+        <dt>SGLang 0.5.23+ Serving Port</dt>
+        <dd style="color:var(--teal)">+15.6%</dd>
+        <div class="sub">6-turn SWE-Pro net throughput vs. tuned SGLang 0.5.23+ (+4.0% vs. vLLM 0.35); +39.3% on 0.5.12 &amp; +17.7% mixed replay</div>
       </div>
       <div class="ledger-item">
-        <dt>vLLM Matched-Topology</dt>
-        <dd>6 / 6</dd>
-        <div class="sub">1.214&times; warm steady-state throughput, 3.03&times; lower C=1 TTFT, and 1.041&times; 5-suite geomean</div>
+        <dt>Dense 9B Transfer &amp; Cross-Stack</dt>
+        <dd style="color:#1e40af">1.65&times;</dd>
+        <div class="sub">Unchanged 200-step 9B math RL (75.36% vs. 75.40%) &amp; 1.06&times; 9B coding RL; Slime 1.40&times; paired; vLLM 6/6 wins</div>
       </div>
     </dl>
 
-    <!-- 01 · The Paradox & Problem -->
+    <!-- Elevated Hero Figure 1 Showcase -->
+    <figure class="hero-showcase" aria-label="Paper Figure 1 end-to-end overview">
+      <div class="hero-showcase-bar">
+        <span><span class="pulse-dot"></span>Paper Fig. 1 &middot; End-to-End Overview (Qwen3.5-35B-A3B &middot; 8-GPU Nodes)</span>
+        <span>RL Training &middot; Standalone Serving &middot; Live 262k Evolution</span>
+      </div>
+      <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig1_stackevolve_overview.png', 'Paper Fig. 1 — StackEvolve outperforms contemporary RL and serving frameworks and compresses live 262k RL step time by 68%.', this)" aria-label="Expand Paper Figure 1">
+        <img src="assets/figs/fig1_stackevolve_overview.png" alt="Paper Figure 1: RL training vs contemporary frameworks, standalone serving vs contemporary engines, and live 262k RL step-time compression" />
+        <span class="zoom-hint">Click to zoom</span>
+      </button>
+      <figcaption>
+        <strong>StackEvolve outperforms contemporary RL and serving frameworks while compressing live 262k RL step time by 68%.</strong> (a) <em>Fixed-replay RL</em>: at matched pure BF16, evolved <code>verl</code> leads default upstream <code>verl</code> by 1.33&times; (two updates/batch, ahead of <code>Slime</code> and <code>Miles</code>) and 1.64&times; (one update/batch, 276.3 vs. 168.6 tok/GPU/s), reaching 305.6 tok/GPU/s with full recipes (1.53&times; vs. upstream native MTP). (b) <em>Standalone BF16 serving</em>: evolution climbs +39.3% on <code>SGLang 0.5.12</code> and five ported discoveries lift <code>SGLang 0.5.23+</code> by +17.7% on 192-request mixed replay and +15.6% on 6-turn SWE-Pro (+4.0% vs. <code>vLLM 0.35</code>). (c) <em>Live 262k RL</em>: compounding waves cut step time from 1,986 to 642 s (3.81&times; non-env, 3.09&times; whole-step) even across a +235% external sandbox drift spike.
+      </figcaption>
+    </figure>
+
+    <!-- 01 · Why Full-Stack Evolution Is Hard -->
     <section id="problem" class="section">
-      <div class="section-eyebrow">01 &middot; The Measurement Paradox</div>
-      <h2 class="section-title">3.32&times; faster on GPUs, yet 9.7% slower in raw wall clock.</h2>
+      <div class="section-eyebrow">01 &middot; Why Full-Stack Evolution Is Hard</div>
+      <h2 class="section-title">Two structural barriers stall naive coding agents on live LLM systems.</h2>
       <p class="section-lead">
-        Unlike isolated kernel synthesis, live 262k-context coding-agent RL couples hybrid attention, MoE collectives, colocated train&ndash;rollout handoffs, and shared container pools whose latency swings by more than 200% across days. Toggle the four real 8-GPU full-step snapshots below (Qwen3.5-35B-A3B) to see why raw wall-clock search breaks down&mdash;and how isolating GPU compute (<code>T<sub>non-env</sub></code>) restores a clean optimization signal.
+        Modern LLM post-training and agentic serving couple hybrid attention, sparse MoE routing, untruncated 262k-token sequences, distributed collectives, and colocated train&ndash;rollout handoffs. Moving from isolated GPU kernels to live 8-GPU clusters exposes two obstacles that directly motivate StackEvolve's two-plane architecture:
       </p>
+
+      <div class="grid-2" style="margin-bottom:22px">
+        <div class="obstacle-card">
+          <span class="badge badge-blue">Obstacle 1 &middot; Motivates Grounded Compounding</span>
+          <h3>Flat patch archives erase the empirical knowledge needed to compound</h3>
+          <p>
+            Keeping only accepted diffs hides <em>why</em> an attempt failed and <em>where</em> a local win stops holding. After three concurrently merged patches triggered a full-step OOM rollback, a later worker isolated the 35.95 GB/rank leak to one sibling patch and rescued a <strong>&minus;3.0%</strong> zero-copy weight-view fusion (7.5 MB overhead). Elsewhere, a GEMV transpose kernel won <strong>+2.65%</strong> on one MoE projection yet lost <strong>&minus;8.90%</strong> or crashed across five other layer families. Without failure-aware records and hardware microprobes, search cannot separate a <em>failed experiment</em> from a <em>failed idea</em> or a <em>local gain</em> from a <em>transferable mechanism</em>.
+          </p>
+        </div>
+        <div class="obstacle-card obs-amber">
+          <span class="badge badge-amber">Obstacle 2 &middot; Motivates the Frozen Verifier</span>
+          <h3>Noisy, gameable live measurements poison multi-agent search</h3>
+          <p>
+            On shared 8-GPU clusters, external container-pool drift of <strong>+235%</strong> turned a <strong>3.32&times;</strong> faster GPU stack into a <strong>9.7%</strong> slower raw step; single-order benchmarks flipped from <strong>+18.5%</strong> to <strong>&minus;2.4%</strong> when reversed on the same node; and <strong>37</strong> timing-winning patches silently broke gradient parity, seed diversity, or latency contracts. In continuous multi-agent evolution, a single spurious merge corrupts the trunk and shared context inherited by every downstream worker.
+          </p>
+        </div>
+      </div>
 
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px">
@@ -1003,16 +1076,6 @@
           <strong>Why raw wall-clock search fails:</strong> Mid-campaign under BF16, coding agents had already cut non-environment GPU compute <strong>3.32&times;</strong> (1,467.2 &rarr; 441.9 s)&mdash;yet raw step wall time stretched <strong>+9.7% longer</strong> than baseline (1,986.2 &rarr; 2,178.9 s) solely because an unmodified external container pool spiked +235%. Switch to <em>De-Confounded GPU Compute</em> above to inspect the isolated GPU curve.
         </div>
       </div>
-
-      <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig1_stackevolve_overview.png', 'Paper Fig. 1 — Measurement paradox and protocol-stratified speedups across verl, Slime, math RL, and vLLM.', this)" aria-label="Expand Paper Figure 1">
-          <img src="assets/figs/fig1_stackevolve_overview.png" alt="Paper Figure 1: Measurement paradox and protocol-stratified speedups across verl, Slime, math RL, and vLLM" />
-          <span class="zoom-hint">Click to zoom</span>
-        </button>
-        <figcaption>
-          <strong>Paper Fig. 1 &mdash; Overcoming measurement noise to deliver protocol-stratified speedups.</strong> (a) Full-step compression on 8-GPU 262k coding-agent RL (<code>verl</code>), showing how external sandbox drift (+235%) made a 3.32&times; faster GPU stack appear 9.7% slower before de-confounded gating unlocked the 25-patch kernel &amp; scheduling stage (2.89&times; non-env) and full evolved rollout optimization with agent-developed speculative MTP plus selective MoE-FP8 (3.81&times; non-env, 3.09&times; step). (b) Verified speedups strictly separated by protocol across <code>verl</code> balanced same-window pairing (2.47&times; non-env, 2.32&times; wall), <code>Slime</code> whole-step pairing (1.53&times; non-env, 1.40&times; wall), 200-step math RL, and standalone <code>vLLM</code> serving.
-        </figcaption>
-      </figure>
     </section>
 
     <!-- 02 · How StackEvolve Works -->
@@ -1125,7 +1188,7 @@
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 2 &mdash; StackEvolve trust-boundary architecture.</strong> Isolated agent worktrees and symlink-safe read-only mirrors remain physically separated from the frozen verification core (six core modules totaling 3,266 lines of Python plus thin stack adapters for <code>verl</code>, <code>vLLM</code>, and <code>Slime</code>) and a 17-fixture offline regression suite hardened from past incidents.
+          <strong>Paper Fig. 2 &mdash; StackEvolve trust-boundary architecture.</strong> Isolated agent worktrees and read-only mirrors remain physically separated from the compact frozen verification core (six core modules plus thin stack adapters for <code>verl</code>, <code>SGLang</code>, <code>vLLM</code>, and <code>Slime</code>) and a hardened offline regression suite.
         </figcaption>
       </figure>
 
@@ -1135,37 +1198,43 @@
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 3 &mdash; Autonomous exploration, coordination, and knowledge-compounding plane.</strong> Asynchronous profile-guided steering directs an elastic pool of ephemeral <code>DeepSeek-V4.1-Flash-1017</code> workers (with sparse <code>GPT-6.2-Sol</code> strategic and deep-water escalation) coordinating via atomic <code>(area, path-glob)</code> claim leases, shared subsystem maps, and bounded microprobes; sealed outcomes loop back through the symlink-safe read-only mirror separating repairable crashes from paired-falsified dead ends.
+          <strong>Paper Fig. 3 &mdash; Autonomous exploration, coordination, and knowledge-compounding plane.</strong> Asynchronous profile-guided steering directs an elastic pool of ephemeral <code>DeepSeek-V4.1-Flash-1017</code> workers (with sparse <code>GPT-6.2-Sol</code> strategic and multi-file escalation) coordinating via atomic <code>(area, path-glob)</code> claim leases, shared subsystem maps, and bounded microprobes; sealed outcomes loop back through the read-only mirror separating repairable crashes from paired-falsified dead ends.
         </figcaption>
       </figure>
     </section>
 
-    <!-- 03 · Proof Across Three Target Stacks -->
+    <!-- 03 · Proof Across Four Target Stacks -->
     <section id="stacks" class="section">
-      <div class="section-eyebrow">03 &middot; Results Across Three Target Stacks</div>
-      <h2 class="section-title">One frozen verification core, three live 8-GPU stacks.</h2>
+      <div class="section-eyebrow">03 &middot; Results Across Four Target Stacks</div>
+      <h2 class="section-title">One grounded compounding loop, four live 8-GPU stacks.</h2>
       <p class="section-lead">
-        Without modifying the verification kernel, StackEvolve was deployed across two long-context distributed RL training stacks (<code>verl</code> and <code>Slime</code>) and standalone multi-GPU serving (<code>vLLM 0.19.1</code>), all targeting Qwen3.5-35B-A3B (hybrid Gated DeltaNet + 256-expert MoE). Every gain below is reported strictly in its native evaluation protocol.
+        Without modifying the verification kernel, StackEvolve was deployed across two long-context distributed RL training stacks (<code>verl</code> and <code>Slime</code>) and two standalone multi-GPU serving engines (<code>SGLang</code> and <code>vLLM</code>), all targeting Qwen3.5-35B-A3B (hybrid Gated DeltaNet + 256-expert MoE), plus zero-search transfer to dense Qwen3.5-9B. Every gain below is reported strictly in its native protocol and precision regime.
       </p>
 
-      <div class="grid-3">
-        <a href="#stack-verl" class="stack-card">
-          <span class="badge badge-green">Primary Workload &middot; 297 Proposals</span>
-          <div class="stack-num">2.32&times; <span style="font-size:15px;color:var(--muted)">paired wall</span></div>
+      <div class="grid-stacks">
+        <a href="#stack-verl" class="stack-card stack-card-top-green">
+          <span class="badge badge-blue">Primary RL &middot; 297 Proposals</span>
+          <div class="stack-num" style="color:var(--blue)">1.64&times; <span style="font-size:14px;color:var(--muted)">vs. upstream verl (BF16)</span></div>
           <h3>verl 262k Coding-Agent RL</h3>
-          <p>Balanced same-window AB/BA pairing (2.47&times; non-env, 5.06&times; actor) and 3.81&times; non-env snapshot across 25 BF16 kernel/scheduling patches plus agent-engineered MTP &amp; selective MoE-FP8.</p>
+          <p>2.32&times; paired whole-step (3.09&times; snapshot); 1.64&times; pure BF16 &amp; 305.6 tok/GPU/s (1.53&times; vs. native MTP) on fixed-replay RL (ahead of <code>Slime</code> &amp; <code>Miles</code>); unchanged 1.65&times; dense 9B math &amp; 1.06&times; coding transfer.</p>
         </a>
-        <a href="#stack-vllm" class="stack-card">
+        <a href="#stack-sglang" class="stack-card stack-card-top-teal">
+          <span class="badge badge-teal">Primary Serving &middot; 0.5.12 &rarr; 0.5.23+</span>
+          <div class="stack-num" style="color:var(--accent)">+15.6% <span style="font-size:14px;color:var(--muted)">6-turn SWE-Pro</span></div>
+          <h3>SGLang BF16 Serving</h3>
+          <p>+39.3% on <code>SGLang 0.5.12</code>; five discoveries ported 11 releases forward onto frozen <code>SGLang 0.5.23+</code> lift 6-turn SWE-Pro +15.6% (+4.0% vs. <code>vLLM 0.35</code>) &amp; mixed replay +17.7% at 48/48 exact-0 parity.</p>
+        </a>
+        <a href="#stack-vllm" class="stack-card stack-card-top-blue">
           <span class="badge badge-blue">Serving Transfer &middot; 142 Proposals</span>
-          <div class="stack-num">6 / 6 <span style="font-size:15px;color:var(--muted)">wins</span></div>
+          <div class="stack-num" style="color:#2563eb">6 / 6 <span style="font-size:14px;color:var(--muted)">matched-topology wins</span></div>
           <h3>vLLM 8-GPU Serving</h3>
-          <p>1.041&times; 5-workload same-topology geomean, 1.018&times; cross-topology overall lead, 1.214&times; warm throughput, 3.03&times; C=1 Time-to-First-Token (TTFT) cut, and bit-exact custom BF16 kernels.</p>
+          <p>1.214&times; warm throughput, 3.03&times; lower C=1 TTFT, 1.041&times; 5-workload geomean (1.018&times; cross-topology), and bit-exact custom BF16 kernels at 65K context.</p>
         </a>
-        <a href="#stack-slime" class="stack-card">
-          <span class="badge badge-teal">Cross-Architecture Transfer</span>
-          <div class="stack-num">1.40&times; <span style="font-size:15px;color:var(--muted)">paired wall</span></div>
-          <h3>Slime Long-Context RL</h3>
-          <p>10 autonomous merges across 3 subsystems: 1.53&times; non-env &amp; 1.71&times; actor paired; 6.58&times; Megatron replay, 13.1% SGLang LPM cut (1.15&times;) &amp; 255&times; suffix BPE.</p>
+        <a href="#stack-slime" class="stack-card stack-card-top-slate">
+          <span class="badge badge-teal">Cross-Architecture RL &middot; 10 Merges</span>
+          <div class="stack-num" style="color:var(--teal)">1.40&times; <span style="font-size:14px;color:var(--muted)">paired whole-step</span></div>
+          <h3>Slime Long-Context RL (Megatron + SGLang)</h3>
+          <p>10 autonomous merges across 3 subsystems: 1.53&times; non-env paired, 6.58&times; Megatron actor replay (&minus;24.6 GiB VRAM), &minus;13.1% SGLang rollout, and 255&times; suffix BPE.</p>
         </a>
       </div>
 
@@ -1209,44 +1278,200 @@
                 <td>Multi-phase 8/8 wins (+5.36%); paired rollout <strong>1.33&times;</strong>, acc 66.4%</td>
               </tr>
               <tr>
-                <td><strong>Full Evolved Stack</strong></td>
-                <td>Agent-developed (+ Selective MoE-FP8)</td>
+                <td><strong>+ Selective MoE-FP8</strong></td>
+                <td>Agent-developed (contract-ratified)</td>
                 <td>Inference routed-expert E4M3 only; learner, attn, GDN, KV &amp; drafter stay BF16/FP32</td>
                 <td>Non-env 385.3 s (<strong>3.81&times;</strong>) &middot; step 642.0 s (<strong>3.09&times;</strong>) &middot; actor <strong>5.14&times;</strong></td>
               </tr>
               <tr>
-                <td><strong>Release Hardening</strong></td>
-                <td>Routing + async ckpt</td>
-                <td>Sticky least-loaded episode routing; asynchronous local-NVMe checkpointing</td>
-                <td>Replica skew 1.75 &rarr; 1.00 &middot; foreground save stall 970 &rarr; 41&ndash;55 s</td>
+                <td><strong>+ Sticky Episode Routing</strong></td>
+                <td>Final evolved stack</td>
+                <td>Sticky least-loaded episode routing across rollout replicas</td>
+                <td>Replica skew 1.75 &rarr; 1.00</td>
               </tr>
               <tr class="highlight">
                 <td><strong>Same-Window Paired E2E</strong></td>
-                <td>2 balanced blocks (AB + BA)</td>
-                <td>Frozen Baseline vs. Hardened Release Stack on identical 8-GPU node &amp; stream</td>
+                <td>2 order-balanced blocks</td>
+                <td>Frozen Baseline vs. Evolved Stack on identical 8-GPU node &amp; stream</td>
                 <td>Non-env 1,297.9 &rarr; 526.0 s (<strong>2.47&times;</strong>, 2.32&times; norm) &middot; step <strong>2.32&times;</strong> (2.18&times; norm) &middot; actor <strong>5.06&times;</strong></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="table-note">
-          Controlled 5-stage paired ablation (6 update + 4 rollout blocks, 10/10 complete) confirms <strong>5.95&times;</strong> direct learner compression (408.3 &rarr; 68.6 ms/1k orig. valid tokens: 2.12&times; kernels &amp; 3.21&times; lockstep scheduling). During multi-turn pairing, the automated 0.010 KL guard surfaced an upstream <code>vLLM 0.19.1</code> async-scheduling double-remap bug (<code>mamba_cache_mode=align</code>); the resulting 1-line align guard cuts 35B MoE-FP8+MTP mean KL <strong>11.0&times;</strong> to pure-BF16 parity (0.00128 vs. 0.00132; see <a href="#convergence">Section 06 below</a>).
+          Controlled 5-stage paired ablation (10/10 blocks complete) confirms <strong>5.95&times;</strong> direct learner compression (2.12&times; kernels &amp; 3.21&times; lockstep scheduling). During multi-turn pairing, the automated 0.010 KL guard surfaced an upstream <code>vLLM 0.19.1</code> async-scheduling double-remap bug; the 1-line align guard cuts 35B MoE-FP8+MTP mean KL <strong>11.0&times;</strong> to pure-BF16 parity (0.00128 vs. 0.00132).
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <strong style="font-size:14.5px">Zero-Sandbox Fixed-Replay RL vs. Contemporary Frameworks (8-GPU, 4.34M Valid Tokens)</strong>
+          <span class="badge badge-green">Paper Table 3 &middot; Precision &amp; Update Regimes Separated</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>System / Framework</th>
+                <th class="num">n</th>
+                <th class="num">2-Batch (s / tok/GPU/s)</th>
+                <th class="num">2nd Batch</th>
+                <th>Comparison Scope</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><strong>Evolved <code>verl</code> (Pure BF16, 2 updates/batch)</strong></td>
+                <td class="num"><strong>3</strong></td>
+                <td class="num"><strong>2,354.6 / 230.6</strong></td>
+                <td class="num"><strong>1,075.4 / 251.9</strong></td>
+                <td><strong>1.33&times; GM</strong> vs. upstream <code>verl</code> (175.3); ahead of <code>Slime</code> (174.7), <code>Miles v0.2</code> (151.3) &amp; <code>verl</code> Megatron+vLLM (137.3)</td>
+              </tr>
+              <tr>
+                <td>Upstream <code>verl</code> FSDP2+<code>SGLang</code> (Pure BF16, 2 updates)</td>
+                <td class="num">2</td>
+                <td class="num">3,098.0 / 175.3</td>
+                <td class="num">1,418.2 / 191.0</td>
+                <td>Order-balanced same-node baseline</td>
+              </tr>
+              <tr>
+                <td>Independent <code>Slime</code> (Megatron+<code>SGLang</code>, 2 updates)</td>
+                <td class="num">1</td>
+                <td class="num">3,109.0 / 174.7</td>
+                <td class="num">1,521.0 / 178.1</td>
+                <td>Separate node; per-update sample partition differs</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Evolved <code>verl</code> (Pure BF16, 1 update/batch)</strong></td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num"><strong>1,965.4 / 276.3</strong></td>
+                <td class="num"><strong>852.5 / 317.7</strong></td>
+                <td>Same node: <strong>1.64&times;</strong> (1.66&times; 2nd batch) vs. default upstream <code>verl</code> (168.6)</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Evolved <code>verl</code>+<code>vLLM</code> (Full Recipe: MoE-FP8 + MTP, 1 update)</strong></td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num"><strong>1,776.9 / 305.6</strong></td>
+                <td class="num"><strong>770.1 / 351.7</strong></td>
+                <td>Same node: <strong>1.53&times;</strong> (1.70&times; 2nd batch) vs. upstream <code>verl</code>+<code>SGLang</code> EAGLE MTP (199.9)</td>
+              </tr>
+              <tr class="highlight">
+                <td><strong>Dense 9B Transfer: Evolved <code>verl</code> (Pure BF16, unchanged)</strong></td>
+                <td class="num"><strong>1</strong></td>
+                <td class="num"><strong>2,025.3 / 268.1</strong></td>
+                <td class="num"><strong>881.3 / 307.3</strong></td>
+                <td>Same node: <strong>1.06&times;</strong> (<strong>1.17&times;</strong> 2nd batch) vs. default upstream <code>verl</code> (252.8)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note">
+          All upstream rows evaluate default upstream <code>verl</code> configurations (FA2 actor attention by default); separate multi-run replicates with evolved actor attention set to FA2 confirm tight reproducibility (n=2 pure BF16: 260.3 vs. 168.8 tok/GPU/s, 1.54&times;; n=4 full recipe: 286.0 vs. 183.7, 1.56&times;, CV 0.26%).
         </div>
       </div>
 
       <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig2_verl_speedup_breakdown.png', 'Paper Fig. 5 — Continuous long-context verl evolution trajectory and same-node paired verification.', this)" aria-label="Expand Paper Figure 5">
-          <img src="assets/figs/fig2_verl_speedup_breakdown.png" alt="Paper Figure 5: Continuous long-context verl evolution trajectory and same-node paired verification" />
+        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig2_verl_speedup_breakdown.png', 'Paper Fig. 4 — Continuous long-context verl evolution trajectory and same-node paired verification.', this)" aria-label="Expand Paper Figure 4">
+          <img src="assets/figs/fig2_verl_speedup_breakdown.png" alt="Paper Figure 4: Continuous long-context verl evolution trajectory and same-node paired verification" />
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 5 &mdash; Continuous <code>verl</code> evolution and same-node paired verification.</strong> (a) Token-normalized actor-update speedup climbs smoothly to 5.67&times; across the 297-proposal <code>verl</code> campaign and connects to the controlled fixed-batch paired learner anchor (5.95&times;, star), while raw whole-step speedup dips to 0.91&times; under a +235% sandbox spike before reaching 3.09&times; (3.81&times; non-env). (b) Controlled 10/10 stage ablation and balanced 2-block same-window whole-step pairing (2.47&times; non-env, 2.32&times; wall, 5.06&times; actor).
+          <strong>Paper Fig. 4 &mdash; Continuous <code>verl</code> evolution and same-node paired verification.</strong> (a) Token-normalized actor-update speedup climbs smoothly to 5.67&times; across the 297-proposal <code>verl</code> campaign and connects to the controlled fixed-batch paired learner anchor (5.95&times;, star), while raw whole-step speedup dips to 0.91&times; under a +235% sandbox spike before reaching 3.09&times; (3.81&times; non-env). (b) Controlled 10/10 stage ablation and balanced 2-block same-window whole-step pairing (2.47&times; non-env, 2.32&times; wall, 5.06&times; actor).
         </figcaption>
       </figure>
 
-      <!-- 3B: vLLM -->
+      <!-- 3B: SGLang -->
+      <div id="stack-sglang" class="subsection-head">
+        <h3>3B. Standalone <code>SGLang</code> BF16 Serving: <code>0.5.12 &rarr; 0.5.23+</code> Transfer &amp; Contemporary Engines</h3>
+        <span class="badge badge-teal">Pure BF16 &middot; 4&times;TP2 &middot; 11 Releases Forward</span>
+      </div>
+      <p style="font-size:14.5px;color:var(--body);max-width:78ch;margin:0 0 18px">
+        Starting from <code>SGLang 0.5.12</code>, ten autonomous merges raised 192-request mixed-workload throughput by <strong>+39.3%</strong> (3,422 &rarr; 4,767 tok/s). Porting five non-conflicting discoveries (GDN packed-decode kernel retiling, decode GEMV, MoE TP2 kernels, a measured Triton tile bank, and session-sticky routing) <strong>11 releases forward</strong> onto frozen upstream <code>SGLang 0.5.23+</code> (<code>main</code>, Dec. 2026) delivers <strong>+15.6%</strong> net throughput on realistic 6-turn SWE-Pro multi-turn replay (<strong>+4.0%</strong> over sticky-routed <code>vLLM 0.35.0</code>) and <strong>+17.7%</strong> at <strong>48/48 exact-zero logprob parity</strong> on the mixed suite, outpacing <code>SGLang + sglang_router</code> (4,130), <code>NVIDIA Dynamo + vLLM</code> (3,677), <code>TensorRT-LLM 1.4</code> (2,386), and <code>LMDeploy</code> (2,349). Porting a sixth prefill CUDA-graph patch regressed <code>0.5.23+</code> by +4.89% because newer upstream already captured padded prefill graphs&mdash;illustrating cross-version negative transfer.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <strong style="font-size:14px;display:block;margin-bottom:10px">Primary: 6-Turn SWE-Pro Serving Replay (66.6k avg input)</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Baseline (vs. 5-Patch Port)</th>
+                  <th class="num">Net &Delta;</th>
+                  <th>Key Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight">
+                  <td><strong><code>SGLang 0.5.23+</code> (end-to-end)</strong></td>
+                  <td class="num"><strong>+15.6%</strong></td>
+                  <td>Native endpoint (+14.0% w/ prior; +27.5% at C32)</td>
+                </tr>
+                <tr>
+                  <td><code>SGLang 0.5.23+</code> (same-router)</td>
+                  <td class="num">+1.1%</td>
+                  <td>Fixed cache-aware router (kernel-only slice)</td>
+                </tr>
+                <tr class="highlight">
+                  <td><strong><code>vLLM 0.35.0</code> (native node)</strong></td>
+                  <td class="num"><strong>+4.0%</strong></td>
+                  <td>Both sticky (2,819 &rarr; 2,932 tok/s; vLLM lower C64 TTFT P99)</td>
+                </tr>
+                <tr>
+                  <td><code>vLLM 0.35.0</code> (2 sandbox nodes)</td>
+                  <td class="num">+0.6 / +2.6%</td>
+                  <td>Dual-order same-router controls</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <strong style="font-size:14px;display:block;margin-bottom:10px">192-Request Mixed Replay &amp; Cross-Engine Screens (tok/s)</strong>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Engine / Configuration</th>
+                  <th class="num">3-Tier tok/s</th>
+                  <th>Gain / Check</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight">
+                  <td><strong>StackEvolve <code>0.5.12</code> (10 merges)</strong></td>
+                  <td class="num"><strong>4,767</strong></td>
+                  <td><strong>+39.3%</strong> vs. 0.5.12 start (3,422)</td>
+                </tr>
+                <tr class="highlight">
+                  <td><strong>StackEvolve <code>0.5.23+</code> (5-patch port)</strong></td>
+                  <td class="num"><strong>4,578</strong></td>
+                  <td><strong>+17.7%</strong> vs. 0.5.23+ (3,889) &middot; <strong>48/48 exact-0</strong></td>
+                </tr>
+                <tr>
+                  <td><code>SGLang 0.5.23+</code> + <code>sglang_router</code></td>
+                  <td class="num">4,130</td>
+                  <td>Single-node screen (cache-aware)</td>
+                </tr>
+                <tr>
+                  <td><code>vLLM 0.35.0</code> / <code>Dynamo+vLLM</code></td>
+                  <td class="num">3,866 / 3,677</td>
+                  <td>Port +18.1% paired vs. vLLM 0.35</td>
+                </tr>
+                <tr>
+                  <td><code>TensorRT-LLM 1.4</code> / <code>LMDeploy</code></td>
+                  <td class="num">2,386 / 2,349</td>
+                  <td>Single-node pure BF16 screens</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C: vLLM -->
       <div id="stack-vllm" class="subsection-head">
-        <h3>3B. Multi-GPU Serving Transfer: <code>vLLM 0.19.1</code> &amp; 65K Parity Attribution</h3>
+        <h3>3C. Multi-GPU Serving Transfer: <code>vLLM 0.19.1</code> &amp; 65K Parity Attribution</h3>
         <span class="badge badge-blue">Strict BF16 &middot; Zero Core Changes</span>
       </div>
       <div class="grid-2" style="margin-bottom:4px">
@@ -1283,9 +1508,9 @@
         </figcaption>
       </figure>
 
-      <!-- 3C: Slime & Cross-Stack Challenges -->
+      <!-- 3D: Slime & Cross-Stack Challenges -->
       <div id="stack-slime" class="subsection-head">
-        <h3>3C. Cross-Architecture RL: <code>Slime</code> Long-Context (Megatron + SGLang) &amp; Recurring Challenges</h3>
+        <h3>3D. Cross-Architecture RL: <code>Slime</code> Long-Context (Megatron + SGLang) &amp; Recurring Challenges</h3>
         <span class="badge badge-teal">Cross-Architecture Transfer &middot; 10 Merges</span>
       </div>
       <div class="card" style="margin-bottom:20px">
@@ -2113,18 +2338,18 @@
       <!-- 3 More Verified Systems Highlights (Cases 8-10) -->
       <div class="gc-more-wrap" aria-label="Three additional verified systems highlights">
         <div class="gc-more-head">
-          <h3>3 More Verified Systems Highlights <span style="font-weight:450;color:var(--muted)">(10 Mechanisms Across 3 Stacks)</span></h3>
+          <h3>3 More Verified Systems Highlights <span style="font-weight:450;color:var(--muted)">(10 Mechanisms Across 4 Stacks)</span></h3>
           <span class="badge badge-green">Same Frozen Verification Core</span>
         </div>
         <div class="gc-more-grid">
           <div class="gc-more-card">
             <div class="gc-more-top">
-              <span class="badge badge-green">verl &middot; #8</span>
-              <span class="gc-more-metric">970 &rarr; 41&ndash;55 s stall</span>
+              <span class="badge badge-teal">SGLang &middot; #8</span>
+              <span class="gc-more-metric">+15.6% SWE-Pro / +17.7% mixed</span>
             </div>
-            <h4>Async Local-NVMe Checkpointing</h4>
+            <h4>Cross-Version Port (0.5.12 &rarr; 0.5.23+)</h4>
             <p>
-              Decouples training steps from shared-filesystem bandwidth via atomic local-NVMe writes plus verified background sync (retaining latest 2 complete checkpoints). Cuts foreground save stalls <strong>965.9&ndash;970.4 &rarr; 41.3&ndash;55.2 s</strong> on 35B and <strong>261.5&ndash;671.1 &rarr; 14.3&ndash;17.6 s</strong> on 9B (237.6&ndash;238.5 s async replication).
+              Five non-conflicting discoveries (GDN packed-decode retiling, decode GEMV, MoE TP2 kernels, Triton tile bank, and session-sticky routing) transfer <strong>11 releases forward</strong> onto frozen <code>SGLang 0.5.23+</code> at <strong>48/48 exact-zero parity</strong>, while isolating a <strong>+4.89%</strong> negative-transfer prefill graph patch.
             </p>
           </div>
           <div class="gc-more-card">
@@ -2151,12 +2376,12 @@
       </div>
 
       <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig3_discoveries_mechanisms.png', 'Paper Fig. 6 — Publication plate for Golden Cases 1, 3, and 5: lockstep FSDP scheduling, cuBLASLt N=1024/1025 cliff, and zero-copy live weight views (7.5 MB overhead).', this)" aria-label="Expand Paper Figure 6">
-          <img src="assets/figs/fig3_discoveries_mechanisms.png" alt="Paper Figure 6: Lockstep FSDP scheduling, cuBLASLt N=1024/1025 cliff, and zero-copy live weight views" />
+        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig3_discoveries_mechanisms.png', 'Paper Fig. 5 — Publication plate for Golden Cases 1, 3, and 5: lockstep FSDP scheduling, cuBLASLt N=1024/1025 cliff, and zero-copy live weight views (7.5 MB overhead).', this)" aria-label="Expand Paper Figure 5">
+          <img src="assets/figs/fig3_discoveries_mechanisms.png" alt="Paper Figure 5: Lockstep FSDP scheduling, cuBLASLt N=1024/1025 cliff, and zero-copy live weight views" />
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 6 &mdash; Publication plate for Golden Cases 1, 3, and 5.</strong> (a) Lockstep FSDP barrier bubble reduction via alignment, zero-advantage folding, and cross-rank re-dealing (3.21&times; paired). (b) Measured cuBLASLt bandwidth cliff between N=1024 and N=1025 (2.90&times;). (c) Zero-copy contiguous weight views (7.5 MB metadata overhead) surviving colocated in-place weight refreshes.
+          <strong>Paper Fig. 5 &mdash; Publication plate for Golden Cases 1, 3, and 5.</strong> (a) Lockstep FSDP barrier bubble reduction via alignment, zero-advantage folding, and cross-rank re-dealing (3.21&times; paired). (b) Measured cuBLASLt bandwidth cliff between N=1024 and N=1025 (2.90&times;). (c) Zero-copy contiguous weight views (7.5 MB metadata overhead) surviving colocated in-place weight refreshes.
         </figcaption>
       </figure>
     </section>
@@ -2186,7 +2411,7 @@
         </div>
         <div class="funnel-legend">
           <span><i class="f-dot" style="background:#d97706"></i><strong>65</strong> Gate-1 static (&minus;478.5 GPU-h)</span>
-          <span><i class="f-dot" style="background:#2563eb"></i><strong>105</strong> Gate-2 timing FP (72 Block-0 wins, 84 flips)</span>
+          <span><i class="f-dot" style="background:#2563eb"></i><strong>105</strong> Gate-2 timing FP (72 Block-0 wins, 84 all-block flips)</span>
           <span><i class="f-dot" style="background:#64748b"></i><strong>120</strong> Gate-2 slower/crash</span>
           <span><i class="f-dot" style="background:#dc2626"></i><strong>85</strong> Gate-3 fidelity/SLO (<strong>37 timing-winning</strong>)</span>
           <span><i class="f-dot" style="background:#991b1b"></i><strong>6</strong> Gate-4 rollbacks</span>
@@ -2255,114 +2480,89 @@
       </div>
 
       <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig5_tcb_audit.png', 'Paper Fig. 4 — Offline verification audit across 471 proposals and empirical validation of Gate 2 across 239 multi-block runs.', this)" aria-label="Expand Paper Figure 4">
-          <img src="assets/figs/fig5_tcb_audit.png" alt="Paper Figure 4: 471-proposal disposition and 239-proposal Gate-2 empirical ablation" />
+        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig5_tcb_audit.png', 'Paper Fig. 9 — Offline verification audit across 471 proposals and empirical validation of Gate 2 across 239 multi-block runs.', this)" aria-label="Expand Paper Figure 9">
+          <img src="assets/figs/fig5_tcb_audit.png" alt="Paper Figure 9: 471-proposal disposition and 239-proposal Gate-2 empirical ablation" />
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 4 &mdash; Offline verification audit across 471 proposals and 239 multi-block replays.</strong> Full three-panel paper plate combining the mutually exclusive 7-category disposition funnel, the AB/BA order-flip scatter, and the Empirical-Bayes moderated-<em>t</em> rule comparison.
+          <strong>Paper Fig. 9 &mdash; Offline verification audit across 471 proposals and 239 multi-block replays.</strong> Full three-panel paper plate combining the mutually exclusive 7-category disposition funnel, the first-two-block (Block 0 vs. Block 1) order-flip scatter (66/176 non-Gate-3 rejects), and the Empirical-Bayes moderated-<em>t</em> rule comparison.
         </figcaption>
       </figure>
     </section>
 
-    <!-- 06 · Long-Horizon RL Convergence Parity -->
+    <!-- 06 · Learning Quality Over Extended Training -->
     <section id="convergence" class="section">
-      <div class="section-eyebrow">06 &middot; Long-Horizon Convergence Parity</div>
-      <h2 class="section-title">Sustained speedups with matched accuracy.</h2>
+      <div class="section-eyebrow">06 &middot; Learning Quality Over Extended Training</div>
+      <h2 class="section-title">Sustained speedups with comparable learning quality.</h2>
       <p class="section-lead">
-        Systems optimization only counts if long-horizon RL convergence matches the unmodified baseline. We verify <strong>long-horizon learning parity</strong> directly on matched baseline-vs-evolved pairs&mdash;<strong>35B long-context coding RL (&minus;0.10 pp at Step 66)</strong> and <strong>200-step 9B math RL (&minus;0.035 pp at 1.65&times; speedup)</strong>&mdash;alongside 8-GPU multi-turn KL diagnostics and a 66-step dense 9B (preserve-thinking) BF16+MTP stability check.
+        Small numerical discrepancies can accumulate over many policy updates even when individual steps pass the verifier. We compare frozen baseline and evolved stacks at matched update counts across both <strong>60-step 35B-A3B coding-agent RL</strong> (more than halving cumulative step time at comparable SWE-Pro accuracy) and <strong>200-step dense 9B math RL</strong> (1.65&times; speedup at matched Macro Avg@64).
       </p>
 
       <div class="card" style="margin-bottom:22px">
         <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <strong style="font-size:14.5px">Matched Baseline vs. Evolved Parity: 262k Coding RL &amp; BF16+MTP Stability Check</strong>
-          <span class="badge badge-green">Fixed Full Denominators</span>
+          <strong style="font-size:14.5px">Learning Outcomes at Matched Update Counts (Paper Table 5)</strong>
+          <span class="badge badge-green">35B Coding (60 Steps) &amp; 9B Math (200 Steps)</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Model / System</th>
-                <th>Checkpoint</th>
-                <th class="num">SWE-Pro (730)</th>
-                <th class="num">SWE-Ver. (500)</th>
-                <th class="num">Multiling. (300)</th>
-                <th class="num">LCB-test6 (175)</th>
-                <th class="num">LeetCode-228</th>
-                <th>Parity / Stability Role</th>
+                <th>Training Run</th>
+                <th class="num">Steps</th>
+                <th>Evaluation</th>
+                <th class="num">Baseline</th>
+                <th class="num">Evolved</th>
+                <th class="num">Speedup</th>
+                <th>Wall-Time Comparison</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>35B-A3B Base Init</td>
-                <td>Step 0</td>
-                <td class="num">33.32%</td><td class="num">56.80%</td><td class="num">38.33%</td><td class="num">62.86%</td><td class="num">58.77%</td>
-                <td>Reference init (4-run mean SWE-Pro)</td>
-              </tr>
-              <tr>
-                <td>35B-A3B Baseline</td>
-                <td>Step 66</td>
-                <td class="num">44.42%</td><td class="num">62.60%</td><td class="num">52.33%</td><td class="num">63.43%</td><td class="num">60.53%</td>
-                <td>Unmodified baseline reference</td>
+              <tr class="highlight">
+                <td><strong>35B-A3B Coding RL</strong> (SWE-Smith &rarr; SWE-Pro)</td>
+                <td class="num">60</td>
+                <td>SWE-Pro (730 tasks, 4-eval mean)</td>
+                <td class="num">43.08%</td>
+                <td class="num"><strong>43.49%</strong></td>
+                <td class="num"><strong>2.18&times;</strong></td>
+                <td>Cumulative step time <strong>31.87 h &rarr; 14.61 h</strong> (1.99&times; token-norm; up from 33.32% init)</td>
               </tr>
               <tr class="highlight">
-                <td><strong>35B-A3B Evolved</strong></td>
-                <td><strong>Step 66</strong></td>
-                <td class="num"><strong>44.32%</strong></td><td class="num" colspan="4" style="text-align:left;color:var(--muted);font-style:italic">Matched 4-run SWE-Pro Step-66 comparison (&minus;0.10 pp vs. 44.42% baseline; +11.00 pp vs. init)</td>
-                <td><strong>Parity verified</strong></td>
-              </tr>
-              <tr>
-                <td>9B (preserve-thinking) Evolved BF16+MTP</td>
-                <td>Step 66</td>
-                <td class="num">30.27%</td><td class="num">56.60%</td><td class="num">39.33%</td><td class="num">48.00%</td><td class="num">48.68%</td>
-                <td>Full 5/5 multi-turn MTP stability (from 13.97% / 38.00% / 14.67% init)</td>
+                <td><strong>9B Dense Math RL</strong> (DAPO-Math-17k, zero-search transfer)</td>
+                <td class="num">200</td>
+                <td>Macro Avg@64 (AIME 24/25, HMMT 25)</td>
+                <td class="num">75.40%</td>
+                <td class="num"><strong>75.36%</strong></td>
+                <td class="num"><strong>1.65&times;</strong></td>
+                <td>Mean step time <strong>374.53 &rarr; 227.28 s</strong> (differs by 2 / 5,760 graded responses)</td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="callout callout-green" style="margin-top:16px">
-          <strong>Multi-Turn Rollout-to-Actor Alignment (8-GPU):</strong> Rollout-side speculative MTP (<em>k</em>=3) and selective routed-expert MoE-FP8 preserve BF16+MTP rollout-to-actor alignment (<strong>0.001284</strong> vs. <strong>0.001315</strong> mean PPO KL on 35B; zero importance-ratio &gt; 3 outliers; upstream <code>vLLM 0.19.1</code> alignment fix detailed in Appendix A2). Suites are reported separately due to 60 overlapping LeetCode problem IDs between <code>LCB-test6</code> and <code>LeetCode-228</code>.
+          <strong>Multi-Turn Rollout-to-Actor Alignment (8-GPU):</strong> Rollout-side speculative MTP (<em>k</em>=3), selective routed-expert MoE-FP8, and the 1-line upstream <code>vLLM 0.19.1</code> alignment guard preserve BF16+MTP rollout-to-actor alignment (<strong>0.001284</strong> vs. <strong>0.001315</strong> mean PPO KL on 35B; zero importance-ratio &gt; 3 outliers; learner retains BF16/FP32).
         </div>
       </div>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-          <strong style="font-size:14.5px">Complementary Zero-Sandbox Check: 200-Step Dense 9B Math RL (DAPO-Math-17k, 32k)</strong>
-          <span class="badge badge-blue">5,760 Graded Responses</span>
-        </div>
-        <div class="grid-4">
-          <div class="metric-box">
-            <div class="lbl">Sustained Wall Speedup</div>
-            <div class="val" style="color:var(--accent)">1.65&times;</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px">374.5 &rarr; 227.3 s/step (&minus;65.4 GPU-h)</div>
-          </div>
-          <div class="metric-box">
-            <div class="lbl">Effective Throughput</div>
-            <div class="val" style="color:var(--teal)">1.81&times;</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px">8,169 &rarr; 14,759 tok/s (BF16+MTP)</div>
-          </div>
-          <div class="metric-box">
-            <div class="lbl">Step-200 Macro Avg@64</div>
-            <div class="val" style="color:var(--foreground)">75.36%</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px">vs. 75.40% Base (&minus;0.035 pp; 2/5,760)</div>
-          </div>
-          <div class="metric-box">
-            <div class="lbl">Train Reward &amp; Truncation</div>
-            <div class="val" style="color:var(--blue)">0.736</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:3px">vs. 0.738 Base &middot; 5.72% vs. 5.74% trunc.</div>
-          </div>
-        </div>
+      <div class="grid-2" style="margin-bottom:8px">
+        <figure class="paper-figure" style="margin:0">
+          <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig_coding35b_reward.png', 'Paper Fig. 6 — Training reward over 60 coding-agent RL updates on Qwen3.5-35B-A3B (31.87 h to 14.61 h).', this)" aria-label="Expand Paper Figure 6">
+            <img src="assets/figs/fig_coding35b_reward.png" alt="Paper Figure 6: Training reward over 60 coding-agent RL updates by update count and cumulative time" />
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption>
+            <strong>Paper Fig. 6 &mdash; 60-step 35B-A3B coding-agent RL.</strong> Training reward by update count (left) and cumulative step time (right): 31.87 h &rarr; 14.61 h (2.18&times;) with comparable step-60 SWE-Pro scores (43.49% vs. 43.08%).
+          </figcaption>
+        </figure>
+        <figure class="paper-figure" style="margin:0">
+          <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig4_math9b_convergence.png', 'Paper Fig. 7 — Training reward over 200 dense 9B math RL updates (1.65x speedup, 75.36% vs 75.40% Macro Avg@64).', this)" aria-label="Expand Paper Figure 7">
+            <img src="assets/figs/fig4_math9b_convergence.png" alt="Paper Figure 7: Training reward over 200 math RL updates by update count and cumulative time" />
+            <span class="zoom-hint">Click to zoom</span>
+          </button>
+          <figcaption>
+            <strong>Paper Fig. 7 &mdash; 200-step dense 9B math RL (unchanged transfer).</strong> Mean step time falls from 374.53 to 227.28 s (1.65&times;), matching baseline across AIME 2024, AIME 2025, and HMMT Feb 2025 (75.36% vs. 75.40% Macro Avg@64).
+          </figcaption>
+        </figure>
       </div>
-
-      <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig4_math9b_convergence.png', 'Paper Fig. 7 — Complementary 200-step dense 9B math RL dynamics and Step-200 accuracy parity.', this)" aria-label="Expand Paper Figure 7">
-          <img src="assets/figs/fig4_math9b_convergence.png" alt="Paper Figure 7: Real 200-step 9B math RL training dynamics and Step-200 parity" />
-          <span class="zoom-hint">Click to zoom</span>
-        </button>
-        <figcaption>
-          <strong>Paper Fig. 7 &mdash; 200-step dense 9B math RL dynamics and Step-200 accuracy parity.</strong> (a) Ten-step rolling means and per-step traces across 200 GRPO updates on 8 GPUs showing sustained 1.65&times; wall speedup with closely matched training reward and truncation. (b) Deduplicated Step-200 evaluation across AIME 2024 (84.69% vs. 83.85%), AIME 2025 (75.99% vs. 76.61%), HMMT Feb 2025 (65.42% vs. 65.73%), Macro Avg@64 (75.36% vs. 75.40%), and Macro Maj@64 (88.89% vs. 87.78%).
-        </figcaption>
-      </figure>
     </section>
 
     <!-- 07 · Compute Payback & Campaign Footprint -->
@@ -2370,7 +2570,7 @@
       <div class="section-eyebrow">07 &middot; Compute Payback &amp; Campaign Footprint</div>
       <h2 class="section-title">How fast does autonomous search pay for itself?</h2>
       <p class="section-lead">
-        An evolved training or serving stack is <strong>reusable infrastructure</strong>: once search breaks even, verified optimizations transfer directly across subsequent RL campaigns, model sizes, and domains at zero marginal search cost&mdash;demonstrated directly by reusing evolved <code>verl</code> unchanged on both 9B coding RL and 200-step 9B math RL. Across all three stacks, paired-benchmark search consumed <strong>1,460.4 GPU-h</strong> (<strong>953.5 GPU-h</strong> on <code>verl</code>, reaching 4.04&times; learner speedup within the first <strong>~298 GPU-h</strong>; <strong>409.1 GPU-h</strong> on <code>vLLM</code>; <strong>97.8 GPU-h</strong> on <code>Slime</code>). On coding-agent RL at 2.32&times; paired wall speedup, <code>verl</code> search breaks even after <strong>722 GPU-h</strong> of evolved training&mdash;<strong>3.76 days</strong> on a single <code>8-GPU</code> node (<strong>0.47 days</strong> on <code>64 GPUs</code>). Adjust <code>N</code> below to project multi-node fleet payback <code>D<sub>break</sub>(N) = C<sub>search</sub> / (24 N (S &minus; 1))</code>.
+        An evolved training or serving stack is <strong>reusable infrastructure</strong>: once search breaks even, verified optimizations transfer directly across subsequent RL campaigns, model sizes, and domains at zero marginal search cost&mdash;demonstrated directly by reusing evolved <code>verl</code> unchanged on both dense 9B coding RL and 200-step 9B math RL. Across the three audited stacks, paired-benchmark search consumed <strong>1,460.4 GPU-h</strong> (<strong>953.5 GPU-h</strong> on <code>verl</code>, reaching 4.04&times; learner speedup within the first <strong>~298 GPU-h</strong>; <strong>409.1 GPU-h</strong> on <code>vLLM</code>; <strong>97.8 GPU-h</strong> on <code>Slime</code>). On coding-agent RL at 2.32&times; paired wall speedup, <code>verl</code> search breaks even after <strong>722 GPU-h</strong> of evolved training&mdash;<strong>3.76 days</strong> on a single <code>8-GPU</code> node (<strong>0.47 days</strong> on <code>64 GPUs</code>). Adjust <code>N</code> below to project multi-node fleet payback <code>D<sub>break</sub>(N) = C<sub>search</sub> / (24 N (S &minus; 1))</code>.
       </p>
 
       <div class="card">
@@ -2394,7 +2594,7 @@
               <span class="payback-tag">Primary · Paired Subsystem Compute (953.5 h)</span>
               <span class="payback-speedup" style="color:var(--accent)">S = 2.32×</span>
             </div>
-            <div class="payback-title">Coding-Agent RL (Balanced AB/BA Wall)</div>
+            <div class="payback-title">Coding-Agent RL (Order-Balanced Paired Wall)</div>
             <div class="val" id="pb-coding-clean" style="color:var(--accent)">3.76 days</div>
             <div class="payback-sub" id="pb-sub-coding-clean">2.37 days at 3.09× snapshot · 953.5 GPU-h paired subsystem search (~119 node-h) → breaks even after 722 evolved GPU-h (3.76 d on 1× 8-GPU node; 0.47 d on 64 GPUs)</div>
           </div>
@@ -2429,12 +2629,12 @@
       </div>
 
       <figure class="paper-figure">
-        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig7_economics_payback.png', 'Paper Fig. 9 — Paired search compute breakdown versus Gate-1 static filtering savings and fleet break-even scaling.', this)" aria-label="Expand Paper Figure 9">
-          <img src="assets/figs/fig7_economics_payback.png" alt="Paper Figure 9: Paired search compute breakdown and fleet payback scaling" />
+        <button type="button" class="fig-zoom-btn" onclick="openLb('assets/figs/fig7_economics_payback.png', 'Paper Fig. 10 — Paired search compute breakdown versus Gate-1 static filtering savings and fleet break-even scaling.', this)" aria-label="Expand Paper Figure 10">
+          <img src="assets/figs/fig7_economics_payback.png" alt="Paper Figure 10: Paired search compute breakdown and fleet payback scaling" />
           <span class="zoom-hint">Click to zoom</span>
         </button>
         <figcaption>
-          <strong>Paper Fig. 9 &mdash; Paired search compute and fleet break-even scaling.</strong> (a) Paired subsystem benchmark GPU-hours across all three stacks (1,460.4 GPU-h total: 953.5 <code>verl</code>, 409.1 <code>vLLM</code>, 97.8 <code>Slime</code>), alongside mean GPU-hours saved by Gate-1 zero-GPU static prechecks. (b) Fleet break-even days across 8&ndash;256 GPUs: <code>verl</code> Coding RL breaks even after 722 evolved GPU-hours (3.76 d on one 8-GPU node; 0.47 d on 64 GPUs).
+          <strong>Paper Fig. 10 &mdash; Paired search compute and fleet break-even scaling.</strong> (a) Paired subsystem benchmark GPU-hours across the audited cohort (1,460.4 GPU-h total: 953.5 <code>verl</code>, 409.1 <code>vLLM</code>, 97.8 <code>Slime</code>), alongside mean GPU-hours saved by Gate-1 zero-GPU static prechecks. (b) Fleet break-even days across 8&ndash;256 GPUs: <code>verl</code> Coding RL breaks even after 722 evolved GPU-hours (3.8 d on one 8-GPU node; 0.5 d on 64 GPUs).
         </figcaption>
       </figure>
 
@@ -2482,7 +2682,7 @@
           </table>
         </div>
         <div class="table-note">
-          Frozen 471-proposal audited cohort (matching Paper Table 2) on 8-GPU nodes using <code>DeepSeek-V4.1-Flash-1017</code> for parallel coding workers and primary isolated verifiers, with sparse <code>GPT-6.2-Sol</code> strategic and deep-water escalation. <strong>Paired Bench GPU-h</strong> counts completed paired subsystem verdicts (&times; 8 GPUs) under the unified harness; broader queue-wall accounting appears in Paper Appendix A6. <a href="#stack-slime">Section 3C above</a> reports the extended 146-proposal, 10-merge <code>Slime</code> cross-architecture transfer.
+          Frozen 471-proposal audited cohort (Paper Table 9) on 8-GPU nodes using <code>DeepSeek-V4.1-Flash-1017</code> for parallel coding workers and primary isolated verifiers, with sparse <code>GPT-6.2-Sol</code> strategic and multi-file escalation. <strong>Paired Bench GPU-h</strong> counts completed paired subsystem verdicts (&times; 8 GPUs) under the unified harness; broader queue-wall accounting appears in Paper Appendix A6. <a href="#stack-slime">Section 3D above</a> reports the extended 146-proposal, 10-merge <code>Slime</code> cross-architecture transfer.
         </div>
       </div>
     </section>
@@ -2491,11 +2691,10 @@
     <section id="bibtex" class="section">
       <div class="section-eyebrow">Citation</div>
       <h2 class="section-title">BibTeX</h2>
-      <div class="bibtex" id="bib-text">@techreport{zheng2026stackevolve,
-  title   = {StackEvolve: Autonomous Optimization of AI Systems with Coding Agents},
+      <div class="bibtex" id="bib-text">@article{zheng2026stackevolve,
+  title   = {StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems?},
   author  = {Zheng, Haoyu and Chen, Zhengyu and Zhu, Huaisheng and Xiao, Teng and Wang, Jingang and Zhang, Wenqiao},
-  institution = {Meituan LongCat Team and Zhejiang University},
-  type    = {Technical report},
+  journal = {arXiv preprint},
   year    = {2026}
 }</div>
       <div style="margin-top:12px">
@@ -2521,7 +2720,7 @@
 
   <script>
     const POINTS = [{"st":"verl-262k","c":"rejected","s0":-0.409,"s1":-0.156,"m":-0.282,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.099,"s1":0.23,"m":0.165,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.099,"s1":-0.747,"m":-0.323,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.293,"s1":-0.149,"m":-0.221,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-4.198,"s1":12.828,"m":4.694,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.118,"s1":-0.012,"m":0.053,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.002,"s1":2.587,"m":1.303,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.118,"s1":0.032,"m":0.075,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":18.505,"s1":-2.371,"m":8.662,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.337,"s1":0.899,"m":0.618,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.225,"s1":1.328,"m":0.778,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":6.319,"s1":7.003,"m":6.661,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":0.043,"s1":-0.631,"m":-0.293,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.394,"s1":0.314,"m":-0.039,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.353,"s1":0.072,"m":-0.141,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-41.012,"s1":-40.34,"m":-40.676,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.238,"s1":-0.053,"m":0.092,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":34.069,"s1":23.302,"m":29.385,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-5.7,"s1":-11.511,"m":-8.567,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":18.109,"s1":6.669,"m":12.576,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.096,"s1":-0.387,"m":-0.242,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.236,"s1":0.358,"m":0.061,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":45.824,"s1":34.69,"m":40.517,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.141,"s1":0.039,"m":0.09,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.279,"s1":-4.083,"m":-2.671,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-7.021,"s1":-6.171,"m":-6.595,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":20.032,"s1":22.729,"m":21.392,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.333,"s1":-0.565,"m":-0.449,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.245,"s1":-0.1,"m":0.575,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.071,"s1":0.61,"m":0.341,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"g3_fast_blocked","s0":20.838,"s1":21.232,"m":21.035,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"merged","s0":4.46,"s1":3.825,"m":4.143,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"g3_fast_blocked","s0":19.935,"s1":20.641,"m":20.289,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"merged","s0":20.107,"s1":20.434,"m":20.271,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.334,"s1":-0.247,"m":-0.29,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":10.572,"s1":10.524,"m":10.548,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":3.486,"s1":7.757,"m":5.646,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.918,"s1":1.865,"m":1.891,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-4.615,"s1":-2.367,"m":-3.485,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-40.377,"s1":-53.78,"m":-46.925,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-42.452,"s1":-53.398,"m":-47.824,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-3.564,"s1":-3.03,"m":-3.297,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-40.71,"s1":-47.793,"m":-44.208,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":1.706,"s1":1.751,"m":1.728,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":6.866,"s1":5.002,"m":5.938,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":5.162,"s1":5.166,"m":5.164,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"merged","s0":8.335,"s1":9.757,"m":9.048,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.071,"s1":5.582,"m":2.897,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-27.033,"s1":-26.843,"m":-26.938,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":3.734,"s1":-17.166,"m":-6.203,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.325,"s1":-0.224,"m":0.452,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":1.045,"s1":1.828,"m":1.571,"f":0,"b0":1,"b15":0,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-3.897,"s1":-7.75,"m":-5.806,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-7.022,"s1":-6.223,"m":-6.622,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.102,"s1":-0.206,"m":0.494,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.099,"s1":1.627,"m":1.887,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":1.906,"s1":4.391,"m":3.095,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"verl-262k","c":"rejected","s0":5.109,"s1":3.845,"m":4.479,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-1.338,"s1":-2.873,"m":-2.102,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.135,"s1":-0.541,"m":-0.338,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.71,"s1":-0.028,"m":-0.866,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.126,"s1":-1.886,"m":-1.002,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":5.754,"s1":3.694,"m":5.372,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"verl-262k","c":"merged","s0":2.053,"s1":2.269,"m":3.072,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-2.2,"s1":0.669,"m":-0.756,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":5.504,"s1":3.018,"m":4.269,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.772,"s1":1.789,"m":0.09,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":0},{"st":"verl-262k","c":"merged","s0":2.586,"s1":2.008,"m":1.397,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-1.653,"s1":1.24,"m":-0.196,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.742,"s1":1.348,"m":-0.187,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.629,"s1":0.261,"m":-0.183,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":5.568,"s1":0.591,"m":3.112,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.452,"s1":-0.922,"m":-1.684,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.109,"s1":-1.241,"m":-1.674,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.025,"s1":-1.372,"m":-0.696,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.098,"s1":0.034,"m":0.047,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.216,"s1":0.015,"m":-0.1,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.707,"s1":0.277,"m":0.152,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.15,"s1":1.915,"m":2.076,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":2.494,"s1":2.928,"m":2.711,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-3.398,"s1":1.107,"m":-1.12,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.883,"s1":-0.65,"m":-0.766,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.155,"s1":0.974,"m":0.362,"f":0,"b0":1,"b15":0,"n2":0,"eb2":1,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.453,"s1":-1.843,"m":-2.148,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":1.502,"s1":1.455,"m":1.781,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-1.726,"s1":-0.25,"m":-0.986,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-12.251,"s1":-5.777,"m":-8.966,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"g3_fast_blocked","s0":0.733,"s1":0.871,"m":0.802,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":0.331,"s1":0.654,"m":0.506,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.363,"s1":0.199,"m":0.137,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.708,"s1":-2.998,"m":-2.852,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":3.219,"s1":2.627,"m":2.923,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.701,"s1":-0.614,"m":-0.658,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":3.109,"s1":2.888,"m":2.998,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.649,"s1":-1.879,"m":-1.262,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.409,"s1":0.191,"m":-0.109,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-3.702,"s1":-3.56,"m":-3.631,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-25.302,"s1":-1.546,"m":-12.8,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.123,"s1":0.194,"m":0.089,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"g3_fast_blocked","s0":0.434,"s1":0.68,"m":0.557,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.025,"s1":-0.298,"m":-0.137,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.601,"s1":1.631,"m":0.521,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.013,"s1":-0.539,"m":-0.263,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":3.189,"s1":4.29,"m":3.741,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.252,"s1":0.631,"m":0.195,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.339,"s1":-0.226,"m":-0.008,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":0.166,"s1":0.857,"m":0.534,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.001,"s1":0.401,"m":-0.793,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":3.401,"s1":-0.25,"m":0.527,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.414,"s1":0.256,"m":0.128,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.161,"s1":0.78,"m":-0.186,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":1.861,"s1":1.963,"m":1.912,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.406,"s1":-2.261,"m":-1.329,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":5.241,"s1":0.08,"m":1.622,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":36.548,"s1":44.18,"m":40.486,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.059,"s1":0.088,"m":0.051,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.848,"s1":0.136,"m":-0.355,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.674,"s1":-3.397,"m":-1.341,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.365,"s1":-0.316,"m":-0.341,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":0.503,"s1":4.755,"m":2.008,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":1},{"st":"verl-262k","c":"rejected","s0":0.822,"s1":4.927,"m":1.588,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-13.836,"s1":-11.699,"m":-12.763,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":-0.171,"s1":1.047,"m":1.603,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":1},{"st":"verl-262k","c":"rejected","s0":-0.115,"s1":0.88,"m":0.167,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":0.212,"s1":1.216,"m":0.3,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":3.217,"s1":3.019,"m":3.118,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-5.277,"s1":10.275,"m":2.364,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.05,"s1":-0.352,"m":-0.201,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rolled_back","s0":5.118,"s1":6.139,"m":5.63,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-1.634,"s1":-0.321,"m":-0.975,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-0.835,"s1":-1.884,"m":-1.358,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-4.761,"s1":3.283,"m":-0.659,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.789,"s1":1.925,"m":1.331,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-1.274,"s1":1.349,"m":-0.723,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":5.405,"s1":4.63,"m":5.018,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":2.552,"s1":4.303,"m":3.431,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":5.835,"s1":5.454,"m":5.645,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-2.972,"s1":8.831,"m":-2.641,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":5.116,"s1":5.0,"m":5.058,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"verl-262k","c":"rejected","s0":-9.557,"s1":-10.365,"m":-9.96,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":34.902,"s1":-5.106,"m":24.835,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.493,"s1":-2.993,"m":-0.725,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.607,"s1":1.093,"m":1.037,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":4.884,"s1":1.249,"m":0.305,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":1.146,"s1":0.507,"m":-0.064,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"merged","s0":2.391,"s1":8.493,"m":5.398,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"verl-262k","c":"merged","s0":11.412,"s1":-12.15,"m":-8.538,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.01,"s1":0.042,"m":0.659,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.019,"s1":-3.619,"m":-0.76,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":5.507,"s1":0.985,"m":1.003,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":-2.374,"s1":5.956,"m":1.876,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"verl-262k","c":"rejected","s0":2.322,"s1":0.183,"m":4.798,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":0.955,"s1":1.359,"m":1.157,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.377,"s1":-0.125,"m":-0.251,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":1.44,"s1":-0.369,"m":3.057,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":1.451,"s1":0.812,"m":1.513,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-5.056,"s1":-6.984,"m":-6.016,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.251,"s1":8.345,"m":-0.123,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-12.024,"s1":3.63,"m":-3.902,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-4.445,"s1":3.188,"m":-0.556,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-3.125,"s1":1.344,"m":-0.866,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-5.031,"s1":0.547,"m":-2.204,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":5.636,"s1":11.488,"m":0.375,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":17.47,"s1":25.957,"m":17.013,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":1.832,"s1":2.994,"m":4.057,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":3.268,"s1":-4.679,"m":-0.627,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-2.809,"s1":-1.0,"m":-1.901,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":1.132,"s1":7.645,"m":2.954,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":4.107,"s1":13.142,"m":5.142,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"merged","s0":2.717,"s1":7.979,"m":4.324,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":-0.88,"s1":0.235,"m":-0.321,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-17.541,"s1":-15.477,"m":-16.505,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-5.523,"s1":-15.096,"m":-10.205,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":2.977,"s1":4.649,"m":3.5,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":0.56,"s1":0.329,"m":0.485,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.241,"s1":-0.125,"m":-0.183,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":1.118,"s1":1.655,"m":0.899,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":2.329,"s1":-7.825,"m":-2.623,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.11,"s1":-17.647,"m":-8.525,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":2.087,"s1":-1.424,"m":0.683,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"merged","s0":0.312,"s1":0.755,"m":1.178,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":2.591,"s1":-0.705,"m":-0.246,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-3.595,"s1":-1.304,"m":-2.443,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-3.804,"s1":-1.932,"m":-2.863,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-13.448,"s1":-12.514,"m":-12.98,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-10.24,"s1":-9.607,"m":-9.923,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":2.247,"s1":2.605,"m":3.087,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":-0.464,"s1":0.985,"m":0.343,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":11.354,"s1":13.276,"m":12.67,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":0.266,"s1":-1.314,"m":-0.521,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"merged","s0":13.276,"s1":12.129,"m":12.928,"f":0,"b0":1,"b15":1,"n2":1,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":2.655,"s1":0.919,"m":0.821,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":-1.172,"s1":0.845,"m":-0.159,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-1.061,"s1":-1.327,"m":-1.194,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":1.409,"s1":-4.036,"m":-1.277,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":5.959,"s1":3.137,"m":3.215,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":2.763,"s1":3.605,"m":3.185,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"merged","s0":2.649,"s1":3.783,"m":2.649,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":3.659,"s1":0.54,"m":2.112,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.777,"s1":-1.139,"m":-0.958,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.149,"s1":2.32,"m":1.831,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.21,"s1":-0.521,"m":-0.365,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.328,"s1":1.903,"m":0.054,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-6.895,"s1":-8.157,"m":-7.524,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.842,"s1":-0.346,"m":-0.594,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.153,"s1":5.06,"m":2.328,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":1.076,"s1":1.493,"m":0.411,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-22.493,"s1":3.755,"m":-8.579,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.892,"s1":1.523,"m":1.208,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.577,"s1":-0.205,"m":0.785,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.707,"s1":-0.902,"m":-0.804,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-2.612,"s1":1.11,"m":-0.734,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-3.089,"s1":0.484,"m":-1.287,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.791,"s1":-1.128,"m":-0.959,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.146,"s1":-5.301,"m":-2.691,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-0.338,"s1":-0.425,"m":-0.381,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":-4.481,"s1":-0.562,"m":-2.503,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":4.407,"s1":0.79,"m":1.306,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":-8.603,"s1":-0.325,"m":-4.382,"f":0,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":12.136,"s1":-15.616,"m":-0.789,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":18.489,"s1":-1.957,"m":1.823,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":14.814,"s1":12.413,"m":13.622,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":-1.857,"s1":1.699,"m":4.475,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":13.701,"s1":-1.222,"m":6.537,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":3.805,"s1":3.043,"m":8.404,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"vLLM-8GPU","c":"rejected","s0":-21.189,"s1":5.981,"m":-6.743,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"g3_fast_blocked","s0":0.859,"s1":14.153,"m":2.797,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":11.136,"s1":0.963,"m":1.148,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"vLLM-8GPU","c":"rejected","s0":13.333,"s1":-10.223,"m":0.581,"f":1,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"rejected","s0":0.558,"s1":-0.373,"m":0.094,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"rejected","s0":0.29,"s1":-441.701,"m":-132.407,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"rejected","s0":52.785,"s1":74.589,"m":32.939,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"rejected","s0":0.308,"s1":2.162,"m":1.239,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"merged","s0":4.585,"s1":3.517,"m":4.052,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"Slime-262k","c":"merged","s0":1.098,"s1":1.423,"m":2.611,"f":0,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":1},{"st":"Slime-262k","c":"rejected","s0":1.669,"s1":3.258,"m":1.482,"f":0,"b0":1,"b15":1,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"merged","s0":9.815,"s1":8.876,"m":9.347,"f":0,"b0":1,"b15":1,"n2":0,"eb2":1,"eba":1},{"st":"Slime-262k","c":"rejected","s0":0.609,"s1":-0.96,"m":-0.172,"f":1,"b0":1,"b15":0,"n2":0,"eb2":0,"eba":0},{"st":"Slime-262k","c":"rejected","s0":-1.284,"s1":0.008,"m":-0.636,"f":1,"b0":0,"b15":0,"n2":0,"eb2":0,"eba":0}];
-    const PAYBACK_SCENARIOS = [{"id":"coding-clean","tag":"Primary \u00b7 Paired Subsystem Compute (953.5 h)","title":"Coding-Agent RL (Balanced AB/BA Wall)","speedup":2.3204,"speedup_label":"2.32\u00d7","alt_speedup":3.0937694704049843,"alt_label":"3.09\u00d7 snapshot","search_gpu_h":953.5,"accent":"var(--accent)","note":"953.5 GPU-h paired subsystem search (~119 node-h) \u2192 breaks even after 722 evolved GPU-h (3.76 d on 1\u00d7 8-GPU node; 0.47 d on 64 GPUs)"},{"id":"slime-clean","tag":"Cross-Architecture RL \u00b7 Paired Compute (97.8 h)","title":"Slime 262k RL (Megatron + SGLang)","speedup":1.4010570179896331,"speedup_label":"1.40\u00d7","alt_speedup":1.5289412332181043,"alt_label":"1.53\u00d7 non-env","search_gpu_h":97.8,"accent":"var(--teal)","note":"97.8 GPU-h audited-cohort search (<2% harness overhead) vs. 1.40\u00d7 merge-6 whole-step \u2192 1.27 d lower bound on 1\u00d7 8-GPU node (0.16 d on 64 GPUs)"},{"id":"math-9b","tag":"Zero-Marginal-Cost Transfer \u00b7 200-Step","title":"Dense 9B Math RL (DAPO-Math-17k, 32k)","speedup":1.6478792678634282,"speedup_label":"1.65\u00d7","search_gpu_h":953.5,"zero_incremental":true,"accent":"var(--blue)","note":"0 marginal search GPU-h once verl is evolved (\u221265.4 GPU-h saved per 200-step 8-GPU run)"},{"id":"vllm-warm","tag":"Serving \u00b7 Paired Subsystem Compute (409.1 h)","title":"vLLM 8-GPU Warm Steady-State","speedup":1.214,"speedup_label":"1.214\u00d7","search_gpu_h":409.1,"accent":"var(--amber)","note":"409.1 GPU-h paired subsystem search \u2192 breaks even after 1,912 evolved GPU-h (9.96 d on 1\u00d7 8-GPU node; 1.24 d on 64 GPUs)"}];
+    const PAYBACK_SCENARIOS = [{"id":"coding-clean","tag":"Primary \u00b7 Paired Subsystem Compute (953.5 h)","title":"Coding-Agent RL (Order-Balanced Paired Wall)","speedup":2.3204,"speedup_label":"2.32\u00d7","alt_speedup":3.0937694704049843,"alt_label":"3.09\u00d7 snapshot","search_gpu_h":953.5,"accent":"var(--accent)","note":"953.5 GPU-h paired subsystem search (~119 node-h) \u2192 breaks even after 722 evolved GPU-h (3.8 d on 1\u00d7 8-GPU node; 0.5 d on 64 GPUs)"},{"id":"slime-clean","tag":"Cross-Architecture RL \u00b7 Paired Compute (97.8 h)","title":"Slime 262k RL (Megatron + SGLang)","speedup":1.4010570179896331,"speedup_label":"1.40\u00d7","alt_speedup":1.5289412332181043,"alt_label":"1.53\u00d7 non-env","search_gpu_h":97.8,"accent":"var(--teal)","note":"97.8 GPU-h audited-cohort search (<2% harness overhead) vs. 1.40\u00d7 merge-6 whole-step \u2192 1.27 d lower bound on 1\u00d7 8-GPU node (0.16 d on 64 GPUs)"},{"id":"math-9b","tag":"Zero-Marginal-Cost Transfer \u00b7 200-Step","title":"Dense 9B Math RL (DAPO-Math-17k, 32k)","speedup":1.6478792678634282,"speedup_label":"1.65\u00d7","search_gpu_h":953.5,"zero_incremental":true,"accent":"var(--blue)","note":"0 marginal search GPU-h once verl is evolved (\u221265.4 GPU-h saved per 200-step 8-GPU run)"},{"id":"vllm-warm","tag":"Serving \u00b7 Paired Subsystem Compute (409.1 h)","title":"vLLM 8-GPU Warm Steady-State","speedup":1.214,"speedup_label":"1.214\u00d7","search_gpu_h":409.1,"accent":"var(--amber)","note":"409.1 GPU-h paired subsystem search \u2192 breaks even after 1,912 evolved GPU-h (10.0 d on 1\u00d7 8-GPU node; 1.2 d on 64 GPUs)"}];
     const PARADOX_DATA = {"raw":{"scaleLabel":"Common scale: 0 \u2192 2,178.9 s (peak raw step wall)","rows":[{"stat":"1,986.2 s step (1.00\u00d7) \u00b7 1,467.2 s non-env","act":42.63,"gen":24.71,"env":23.82,"actTxt":"Actor 929s","genTxt":"Rollout+bnd 538s","envTxt":"Sandbox 519s","actTitle":"Actor update: 928.8 s","genTitle":"Rollout (523.9 s) + boundary (14.5 s) = 538.4 s","envTitle":"External sandbox: 519.0 s"},{"stat":"2,178.9 s raw (+9.7% longer!) \u00b7 441.9 s non-env (3.32\u00d7 faster!)","act":10.01,"gen":10.27,"env":79.72,"actTxt":"218s","genTxt":"224s","envTxt":"Unmodified External Sandbox Spike: 1,737s (+235%)","actTitle":"Actor update: 218.1 s","genTitle":"Rollout (208.8 s) + boundary (15.0 s) = 223.8 s","envTitle":"External sandbox: 1737.0 s"},{"stat":"848.4 s step (2.34\u00d7) \u00b7 507.6 s non-env (2.89\u00d7)","act":8.95,"gen":14.34,"env":15.64,"actTxt":"195s","genTxt":"312s","envTxt":"341s","actTitle":"Actor update: 195.1 s","genTitle":"Rollout (297.3 s) + boundary (15.2 s) = 312.5 s","envTitle":"External sandbox: 340.8 s"},{"stat":"642.0 s step (3.09\u00d7) \u00b7 385.3 s non-env (3.81\u00d7)","act":8.29,"gen":9.39,"env":11.78,"actTxt":"181s","genTxt":"205s","envTxt":"257s","actTitle":"Actor update: 180.6 s","genTitle":"Rollout (190.3 s) + boundary (14.4 s) = 204.7 s","envTitle":"External sandbox: 256.7 s"}],"calloutClass":"callout","calloutHtml":"<strong>Why raw wall-clock search fails:</strong> Mid-campaign under BF16, coding agents had already cut non-environment GPU compute <strong>3.32&times;</strong> (1,467.2 &rarr; 441.9 s)&mdash;yet raw step wall time stretched <strong>+9.7% longer</strong> than baseline (1,986.2 &rarr; 2,178.9 s) solely because an unmodified external container pool spiked +235%. Switch to <em>De-Confounded GPU Compute</em> above to inspect the isolated GPU curve."},"nonenv":{"scaleLabel":"Common scale: 0 \u2192 1,467.2 s (baseline non-env GPU time)","rows":[{"stat":"1,467.2 s non-env (1.00\u00d7) \u00b7 Actor 928.8 s + Rollout & bnd 538.4 s","act":63.3,"gen":36.7,"env":0.0,"actTxt":"Actor 929s","genTxt":"Rollout+bnd 538s","envTxt":"","actTitle":"Actor update: 928.8 s","genTitle":"Rollout (523.9 s) + boundary (14.5 s) = 538.4 s","envTitle":""},{"stat":"441.9 s non-env (3.32\u00d7 faster!) \u00b7 External sandbox spike isolated out","act":14.87,"gen":15.25,"env":0.0,"actTxt":"218s","genTxt":"224s","envTxt":"","actTitle":"Actor update: 218.1 s","genTitle":"Rollout (208.8 s) + boundary (15.0 s) = 223.8 s","envTitle":""},{"stat":"507.6 s non-env (2.89\u00d7) \u00b7 25 AI kernel & scheduling patches","act":13.3,"gen":21.3,"env":0.0,"actTxt":"195s","genTxt":"312s","envTxt":"","actTitle":"Actor update: 195.1 s","genTitle":"Rollout (297.3 s) + boundary (15.2 s) = 312.5 s","envTitle":""},{"stat":"385.3 s non-env (3.81\u00d7) \u00b7 Full evolved stack (+ MTP & MoE-FP8)","act":12.31,"gen":13.95,"env":0.0,"actTxt":"181s","genTxt":"205s","envTxt":"","actTitle":"Actor update: 180.6 s","genTitle":"Rollout (190.3 s) + boundary (14.4 s) = 204.7 s","envTitle":""}],"calloutClass":"callout callout-green","calloutHtml":"<strong>How StackEvolve restores signal:</strong> Stripping unmodified external sandbox variance from GPU attribution (while logging it verbatim in whole-step profiles) reveals a clean <strong>2.89&times; &rarr; 3.81&times;</strong> non-environment speedup; during per-proposal Gate-2 benchmarking, StackEvolve additionally pairs candidates AB/BA on the same node under fixed original valid tokens <code>N<sub>orig</sub></code>."}};
     let curStack = 'ALL';
     let curRule = 'eb2';
@@ -2561,23 +2760,23 @@
         badge: '0-GPU Static AST & Scope Guard',
         badgeClass: 'badge badge-amber',
         title: 'Deterministic prechecks before allocating a GPU',
-        body: 'An iterative Python Abstract Syntax Tree (AST) escape analyzer deterministically rejects frozen-path edits, benchmark environment probes, and unauthorized precision casts before any 8-GPU allocation. Gate 1’s contract-change protocol also holds autonomous agent patches that extend precision or decoding contracts—such as Multi-Token Prediction (MTP) and selective routed-expert FP8—until parity and drift verification clears.',
+        body: 'Static Python AST analysis deterministically rejects frozen-path edits, benchmark environment probes, and unauthorized precision downgrades before any 8-GPU allocation. Gate 1’s contract-change protocol also holds autonomous agent patches that extend precision or decoding contracts—such as Multi-Token Prediction (MTP) and selective routed-expert FP8—until parity checks clear.',
         k1: 'Proposals Blocked', v1: '65 proposals', c1: 'var(--amber)',
         k2: 'Compute Avoided', v2: '~478.5 GPU-h', c2: 'var(--accent)'
       },
       {
-        badge: 'Same-Node Interleaved AB/BA + EB-t',
+        badge: 'Same-Node Order-Balanced Pairing + EB-t',
         badgeClass: 'badge badge-blue',
         title: 'Order-balanced pairing with Empirical-Bayes stopping',
-        body: 'Benchmarks each candidate back-to-back against its exact parent on the same 8-GPU node in balanced AB/BA blocks under fail-closed workload parity (fixed N_orig). Conservative Empirical-Bayes variance moderation (ν₀=4, s_eff=max(s̃, s_obs)) prevents small-sample false positives while recovering 2.2× more surviving merges at n=2 than naive Bonferroni paired-t.',
+        body: 'Benchmarks each candidate back-to-back against its exact parent on the same 8-GPU node in order-reversed paired blocks under strict workload parity (fixed N_orig). Conservative Empirical-Bayes variance moderation (ν₀=4, s_eff=max(s̃, s_obs)) prevents small-sample false positives while recovering 2.2× more surviving merges at n=2 than naive Bonferroni paired-t.',
         k1: 'Timing FP Blocked', v1: '105 proposals', c1: 'var(--blue)',
-        k2: 'Order Reversals Caught', v2: '84 Flips', c2: 'var(--foreground)'
+        k2: 'All-Block Order Flips', v2: '84 proposals', c2: 'var(--foreground)'
       },
       {
-        badge: 'Checksummed Evidence & Isolated Reviewer',
+        badge: 'Sealed Evidence & Isolated Reviewer',
         badgeClass: 'badge badge-red',
         title: 'Fidelity, Service-Level Objective (SLO) & diff-only review',
-        body: 'Packages bounded ground-truth artifacts (diff ≤256 KiB, raw block timings, statistical summary, deterministic parity and Service-Level Objective logs) into a checksummed evidence directory physically separated from author notes. Blocks patches that win timing while breaking gradient parity (e.g., +20.35% faster with 0.54 grad-norm drift) or collapsing random-seed diversity.',
+        body: 'Packages only ground-truth artifacts (candidate diff, raw block timings, statistical summary, deterministic parity and SLO logs) into a sealed evidence directory physically separated from author notes. Blocks patches that win timing while breaking gradient parity (e.g., +20.35% faster with 0.54 grad-norm drift) or collapsing random-seed diversity.',
         k1: 'Total Gate-3 Vetoes', v1: '85 proposals', c1: 'var(--red)',
         k2: 'Fast Invalid Wins Caught', v2: '37 proposals', c2: 'var(--red)'
       },
@@ -2585,7 +2784,7 @@
         badge: 'Periodic Whole-Step Multi-Phase Guard',
         badgeClass: 'badge badge-green',
         title: 'Automatic batch rollback across colocated lifecycles',
-        body: 'Executes the full colocated phase graph (FSDP Update → Param Offload → Weight Sync → Wake → Multi-Turn Rollout → Sleep) post-merge, automatically reverting faulty commit batches on OOM, crash, or stage regression. Caught a 35.95 GB/rank wake-up OOM and a +8.96% regression, with past breaches codified into 17 offline regression fixtures.',
+        body: 'Executes the full colocated phase graph (FSDP Update → Param Offload → Weight Sync → Wake → Multi-Turn Rollout → Sleep) post-merge, automatically reverting faulty commit batches on OOM, crash, or stage regression. Caught a 35.95 GB/rank wake-up OOM and a +8.96% regression, with past failure classes hardened into an offline regression suite.',
         k1: 'Surviving Merges', v1: '36 proposals (33 in ≥2-block replay)', c1: 'var(--accent)',
         k2: 'Auto Rollbacks', v2: '6 proposals (2 batches)', c2: 'var(--red)'
       }
